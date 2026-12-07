@@ -1,0 +1,332 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Holdline — Recall operations</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#172623;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--green:#203f36;--line:#dfe4de;--muted:#596a64}
+header{background:white;border-bottom:1px solid var(--line)}.bar,main{width:min(1120px,92%);margin:auto}.bar,.row,.buttons,nav,.logo,.account,button,.badge,.kicker,.tabs,footer,.find{display:flex;align-items:center;gap:10px}.bar,.row,footer{justify-content:space-between}.bar{height:72px}.logo{font-size:23px;letter-spacing:-1.15px}.logo img{width:33px}nav{margin-left:5%;margin-right:auto;height:100%;gap:24px}button,input,select{color:inherit;font:inherit}button,input,select,.find{border:1px solid #d5dcd7;background:white;border-radius:8px;padding:10px 15px}button{cursor:pointer;font-weight:550;font-size:13px;justify-content:center;transition:background .14s;white-space:nowrap}button:hover{background:#eef2eb}button:disabled{opacity:.52;cursor:default}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#31594d}button svg,.find svg{width:17px;height:17px;flex:none}nav button,footer button,#settings,.link,.tabs button,#close{background:none;border:0;padding:6px;color:var(--muted)}nav button{height:100%;border-radius:0;border-bottom:3px solid transparent;padding:3px 2px 0}nav button.active{border-color:var(--green);color:#162b24}.account{font-size:12px;color:var(--muted)}.dot,i{width:7px;height:7px;background:#74a881;border-radius:50%;display:inline-block}#settings{margin-left:8px}
+.intro{margin:35px 0 24px}.kicker,th,.mono,code{font-family:"IBM Plex Mono",Consolas,monospace}.kicker{font-size:11px;font-weight:600;letter-spacing:1.25px;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.2;letter-spacing:-1.5px;margin-top:6px;font-weight:600}h2{font-size:24px;letter-spacing:-.8px;line-height:1.25;font-weight:600}p{color:var(--muted)}
+#notice{position:relative;display:flex;justify-content:space-between;background:#e4ebe6;border:1px solid #d7e0d9;border-radius:16px;overflow:hidden}.copy{padding:26px 30px;z-index:1}.copy i{background:#bd5a2f}.copy h2{margin:13px 0 5px}.copy .buttons{margin-top:18px;gap:16px}.copy button{padding:7px 12px;background:#ffffffad}.copy button:hover{background:white}#sync{font-size:12px;color:#52665f}#art{position:absolute;right:0;top:0;bottom:0;width:45%;background:linear-gradient(90deg,#e4ebe6,transparent 32%),radial-gradient(#b4c6bc .85px,transparent .95px) 0 0/13px 13px}#art img{width:100%;height:100%}
+#content{margin-top:28px}.tools{flex-wrap:wrap;margin:0 0 16px}.tabs{gap:4px;flex-wrap:wrap}.tabs button{border-radius:7px;padding:8px 12px;gap:8px}.tabs button.active{background:#243932;color:white}.tabs span{font-size:11px;background:#849b9029;border-radius:5px;padding:1px 6px}.tabs .active span{background:#ffffff26}.find{padding:7px 11px;color:#65736f}.find input{padding:0;width:165px;border:none;outline:none}.find:focus-within{outline:2px solid #31775c}.sheet{border-radius:13px;border:1px solid var(--line);background:white;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:13px 20px;border-bottom:1px solid #e7ebe7}th{background:#f1f4f0;font-size:11px;text-transform:uppercase;letter-spacing:.65px;font-weight:500;color:#53645c}tr:last-child td{border:none}td{height:56px}tbody tr:hover{background:#f9fbf7}.mono,code{font-size:13px}td:first-child{font-weight:600}.badge{display:inline-flex;font-size:12px;font-weight:550;gap:7px;padding:4px 9px;border-radius:6px;color:#35604d;background:#eef5ef}.badge:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.Held{color:#a23524;background:#fcece7}.Inspect{color:#885600;background:#fff2cf}.Returned{color:#545487;background:#eeeefa}td button.link{margin-left:auto;font-size:13px;padding:3px 6px;color:#28483f}td button.link:hover,footer button:hover{text-decoration:underline}.empty{padding:36px;text-align:center}footer{font-size:12px;color:var(--muted);padding:15px 0 32px}footer button{font-size:12px}
+dialog{border:none;border-radius:18px;padding:25px;width:min(490px,94%);color:inherit;box-shadow:0 24px 80px #13281e33}dialog::backdrop{background:#14251f60;backdrop-filter:blur(3px)}#close{font-size:25px;line-height:1}#body{display:grid;gap:15px;margin-top:18px}#body input,#body select{width:100%;margin-top:6px}#body .buttons{flex-wrap:wrap}.box{padding:16px;border-radius:10px;background:#f1f5f0;overflow-wrap:anywhere}.box p{margin-top:6px}a{color:#245f48}#toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#1d342c;color:white;border-radius:10px;padding:12px 18px;max-width:92vw;width:max-content}#body video,#body img{width:100%;max-height:220px;object-fit:contain;background:#182621;border-radius:9px}.log{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:18px;align-items:baseline}.log time{color:var(--muted);min-width:130px}.log:last-child{border:0}.error{color:#a23524}.sub{margin-bottom:18px}.label{background:#f9faf6;border:2px solid #152720;padding:18px;font:18px monospace;letter-spacing:1px}.label strong{display:block;font-size:25px;margin:10px 0}small{color:var(--muted)}
+@media(max-width:800px){.bar{flex-wrap:wrap;height:auto;padding-top:12px;gap:6px}nav{order:3;width:100%;margin:0;height:45px}.intro{margin:22px 0 18px;flex-wrap:wrap;gap:16px}h1{font-size:30px}.copy{padding:20px}#art{width:37%}.copy{max-width:66%}.tabs button{padding:7px}.tools{gap:12px}td,th{padding:11px 13px}.log{flex-direction:column;gap:3px}}
+@media(max-width:580px){#art{position:relative;width:100%;height:135px;order:-1}#notice{flex-direction:column}.copy{max-width:none;padding:8px 17px 16px}.copy h2{font-size:21px;margin-top:8px}.copy .buttons{margin-top:12px}.find,.find input{width:100%}.account{gap:6px}#settings{margin:0}.tabs{gap:0}.tabs button{font-size:12px;gap:4px}#content{margin-top:18px}.logo{font-size:20px}footer{align-items:baseline}.intro .buttons{width:100%}.intro button{flex:1}.sub{flex-wrap:wrap}}
+[hidden]{display:none!important}.summary{margin-top:18px;flex-wrap:wrap}#summary{font-weight:550;font-variant-numeric:tabular-nums}#guide{color:#21523f;text-decoration:underline;text-underline-offset:4px}#content{margin-top:12px}#provenance,pre{overflow-wrap:anywhere;white-space:pre-wrap}ol{padding-left:22px;margin:0}li+li{margin-top:12px}th:last-child{text-align:right}#message:empty{display:none}#message{color:#643c12}button:focus-visible{outline:3px solid #ba5b25;outline-offset:3px}.Inspect:before{border-radius:1px;transform:rotate(45deg)}.Held:before{border-radius:1px}td:nth-child(6){font-size:13px;color:#53645c}
+@media(max-width:650px){.sheet{overflow:visible;border:0;background:none}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid #dfe4de;border-radius:12px;padding:12px;gap:9px;margin-bottom:10px}td{border:0;padding:0;height:auto}td:nth-child(5),td:nth-child(6){grid-column:span 2}td:nth-child(6){text-align:right;white-space:normal}td:nth-child(7){grid-column:1/-1;border-top:1px solid #eee;padding-top:6px}td:nth-child(2):before{content:'Shelf ';color:#66756e}.summary{gap:2px}.intro .buttons{flex-wrap:wrap}}
+</style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMxYTI5MjciLz48cGF0aCBkPSJNMTAgOHYyME0yNiA4djIwTTEwIDE4aDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2ZlODYiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0xOCA4djZtMCA4djYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPgo="></head>
+<body><header><div class="bar"><b class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMxYTI5MjciLz48cGF0aCBkPSJNMTAgOHYyME0yNiA4djIwTTEwIDE4aDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNlM2ZlODYiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0xOCA4djZtMCA4djYiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIvPjwvc3ZnPgo=" alt="">Holdline</b><nav><button data-view="Inventory">Inventory</button><button data-view="Returns">Returns</button><button data-view="Activity">Activity</button></nav><div class="account"><span class="dot"></span>Demo workspace<button id="settings" aria-label="Workspace settings" title="Workspace settings"></button></div></div></header>
+<main><div class="row intro"><div><div class="kicker">WAREHOUSE 01 &nbsp; / &nbsp; DELHI</div><h1 id="title">Recall review</h1></div><div class="buttons"><button id="import">Import CSV</button><button class="primary" id="inspect">Inspect unit</button></div></div>
+<section id="notice"><div class="copy"><div class="kicker"><i></i>RECALL NOTICE &nbsp; / &nbsp; IKEA INDIA</div><h2>VARMFRONT power banks</h2><p>Check the model and date stamp for overheating risk.</p><div class="buttons"><button id="evidence">View notice</button><span id="sync"></span></div></div><div id="art"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MzAgMjAwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDI9IjEiIHkyPSIuMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIxM2U2MiIvPjxzdG9wIG9mZnNldD0iLjEiIHN0b3AtY29sb3I9IiM0MTYzOGEiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjMjY0Yzc0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTIyZDUwIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJ0b3AiIHgyPSIuOCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4YmFhYzUiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzU0Nzg5ZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNjNjM4YSIvPjwvbGluZWFyR3JhZGllbnQ+CjxmaWx0ZXIgaWQ9ImJsdXIiIHg9Ii01MCUiIHk9Ii01MCUiIHdpZHRoPSIyMjAlIiBoZWlnaHQ9IjIyMCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjgiLz48L2ZpbHRlcj4KPGcgaWQ9ImJhbmsiPgo8cmVjdCB4PSI1IiB5PSIyMSIgd2lkdGg9IjEwNiIgaGVpZ2h0PSIxNTMiIHJ4PSIxNyIgZmlsbD0iIzE4MmU0ZSIgb3BhY2l0eT0iLjM1IiBmaWx0ZXI9InVybCgjYmx1cikiLz4KPHJlY3QgeT0iMTMiIHdpZHRoPSIxMDYiIGhlaWdodD0iMTUzIiByeD0iMTUiIGZpbGw9InVybCgjc2lkZSkiLz4KPHJlY3QgeT0iMyIgd2lkdGg9IjEwNiIgaGVpZ2h0PSIxNTQiIHJ4PSIxNSIgZmlsbD0iIzIxM2Y2MyIvPgo8cmVjdCB3aWR0aD0iMTA2IiBoZWlnaHQ9IjE1NSIgcng9IjE1IiBmaWxsPSJ1cmwoI3RvcCkiIHN0cm9rZT0iI2E5YzNkOSIvPgo8cGF0aCBkPSJNNCAxNDNRNiAxNTMgMTkgMTUzSDkwIiBzdHJva2U9IiNhY2NiZTMiIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii42Ii8+CjxyZWN0IHg9IjI4IiB5PSIxNTciIHdpZHRoPSIxOSIgaGVpZ2h0PSI2IiByeD0iMS4yIiBmaWxsPSIjMTAyODQwIiBzdHJva2U9IiM4Y2EyYjQiLz48cmVjdCB4PSI1NiIgeT0iMTU4IiB3aWR0aD0iMTMiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMwZjI1M2EiIHN0cm9rZT0iIzg0OWViNiIvPgo8ZyBmaWxsPSIjZGRlN2VmIj48Y2lyY2xlIGN4PSIxNyIgY3k9IjEzMCIgcj0iMS42NSIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMTI0IiByPSIxLjY1Ii8+PGNpcmNsZSBjeD0iMTciIGN5PSIxMTgiIHI9IjEuNjUiLz48Y2lyY2xlIGN4PSIxNyIgY3k9IjExMiIgcj0iMS42NSIvPjwvZz4KPHRleHQgeD0iOTIiIHk9IjI2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iOCIgdGV4dC1hbmNob3I9ImVuZCIgZmlsbD0iI2Q1ZTRlZSI+SUtFQTwvdGV4dD4KPC9nPjwvZGVmcz4KPGcgdHJhbnNmb3JtPSJtYXRyaXgoMS4wMiAtLjM2IC40NiAuNzcgNzEgNTQpIj48dXNlIGhyZWY9IiNiYW5rIi8+PC9nPgo8ZyB0cmFuc2Zvcm09Im1hdHJpeCguODQgLS4zMSAuNTEgLjgxIDIwMSA1NSkiPjx1c2UgaHJlZj0iI2JhbmsiLz48cmVjdCB4PSI0MSIgeT0iNTEiIHdpZHRoPSI1MiIgaGVpZ2h0PSI2NyIgcng9IjIiIGZpbGw9IiNlNWU5ZTMiLz48ZyBmaWxsPSIjMjYzYjUyIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXNpemU9IjciPjx0ZXh0IHg9IjQ1IiB5PSI2MiI+VkFSTUZST05UPC90ZXh0Pjx0ZXh0IHg9IjQ1IiB5PSI3MyI+RTIwMzg8L3RleHQ+PHRleHQgeD0iNDUiIHk9IjgyIj4xMDQwMCBtQWg8L3RleHQ+PHRleHQgeD0iNDUiIHk9IjExMiI+WVlXVyAyMzE5PC90ZXh0PjwvZz48cGF0aCBkPSJNNDYgODhoNDJ2MTRINDZ6IiBzdHJva2U9IiMyNTM4NTMiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiAxIDMiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIvPjwvZz4KPGcgc3Ryb2tlPSIjMjMzZTQ3IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNzUiPjxwYXRoIGQ9Ik00MiA1MlYyNGgyOG0yOTEgMGgyOHYyOE00MiAxNDd2MjhoMjhtMjkxIDBoMjh2LTI4Ii8+PC9nPgo8cGF0aCBkPSJNMjQgMTA0aDM3NyIgc3Ryb2tlPSIjZDdmZTZkIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI0MDEiIGN5PSIxMDQiIHI9IjQiIGZpbGw9IiMyNDQ3MzgiLz48L3N2Zz4K" alt="Illustration of the two blue power bank models"></div></section>
+<div class="row summary"><p id="summary" aria-live="polite"></p><button id="guide" class="link">Demo guide ↗</button></div><div id="content"></div>
+<footer><span>Fictional inventory · Single-notice simulation</span><button id="reset">Reset demo</button></footer></main>
+<dialog id="panel" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="body"></div></dialog><aside id="toast" role="status" hidden></aside>
+<script>(async()=>{const source='https://www.ikea.com/in/en/customer-service/about-product-product-recall-pub4a713c1d/'
+const rules={E2037:['2318','2319','2322'],E2038:['2313','2316','2318','2319']}
+const seed=`unit,model,stamp,shelf
+U01,E2038,2313,A-12
+U02,E2037,2313,A-13
+U03,E2037,2322,B-02
+U04,E2038,2322,B-03
+U05,E2038,,C-01
+U06,E2037,2316,C-02`
+const valid=s=>/^23(0[1-9]|[1-4][0-9]|5[0-2])$/.test(s)
+function state(r,policy=rules){
+ if(r.returned)return 'Returned'
+ if(r.conflicts?.length)return r.sku==='VARMFRONT'&&Object.hasOwn(policy,r.model)&&policy[r.model].includes(r.stamp)?'Held':'Inspect'
+ if((r.sku&&r.sku!=='VARMFRONT')||!Object.hasOwn(policy,r.model)||!valid(r.stamp))return 'Inspect'
+ return policy[r.model].includes(r.stamp)?'Held':'Outside notice'
+}
+function check(r,paused=false){
+ if(!r)return {allowed:false,reason:'Unknown unit'}
+ const s=state(r)
+ if(s==='Outside notice'&&paused)return {allowed:false,reason:'Review source first'}
+ return {allowed:s==='Outside notice',reason:{Held:'Manufacturer recall match',Inspect:'Missing or unverified stamp',Returned:'Already returned','Outside notice':'Outside this notice only'}[s]}
+}
+const version='IN-VARMFRONT-1'
+function merge(old,text){
+ const [header,...lines]=text.trim().split(/\r?\n/)
+ const extended=header==='unit,sku,model,stamp,shelf'
+ if((!extended&&header!=='unit,model,stamp,shelf')||!lines.length||lines.length>5000)throw Error('Use the sample header and 1–5,000 rows.')
+ const items=new Map(old.map(r=>[r.unit,structuredClone(r)]))
+ let added=0,repeats=0,conflicts=0
+ for(const [i,line] of lines.entries()){
+  const fields=line.split(',').map(x=>x.trim().toUpperCase())
+  if(!extended)fields.splice(1,0,'VARMFRONT')
+  const [unit,sku,model,stamp,shelf]=fields
+  if(fields.length!==5||![unit,sku,shelf,model].every(x=>/^[A-Z0-9][A-Z0-9_-]{0,19}$/.test(x))||(stamp&&!valid(stamp)))throw Error('Check row '+(i+2)+'. Use simple identifiers and a valid 2023 week or blank.')
+  const r=items.get(unit)
+  if(r){
+   if(model!==r.model||sku!==r.sku||shelf!==r.shelf||(stamp&&stamp!==r.stamp)){
+    const key=fields.join(',')
+    if(!r.conflicts?.includes(key)){
+     r.conflicts=[...(r.conflicts||[]),key];conflicts++;continue
+    }
+   }
+   repeats++;continue
+  }
+  items.set(unit,{unit,sku,model,stamp,shelf});added++
+ }
+ if(items.size>5000)throw Error('This demo supports 5,000 unique units.')
+ return {items:[...items.values()],added,repeats,conflicts}
+}
+function reconcile(rows,text){
+ const [header,...ids]=text.trim().split(/\r?\n/)
+ if(header!=='unit'||!ids.length||ids.length>5000)throw Error('Use a unit header and one held unit per line.')
+ const units=new Map(rows.map(r=>[r.unit,r]))
+ const selected=[...new Set(ids)].map(id=>units.get(id.trim().toUpperCase()))
+ if(selected.some(r=>!r||!['Held','Returned'].includes(state(r))||r.conflicts?.length))throw Error('Receipt contains an unknown, disputed or unheld unit.')
+ const updated=selected.filter(r=>!r.returned)
+ updated.forEach(r=>r.returned=true)
+ return updated.map(r=>r.unit)
+}
+function manifest(rows){
+ return ['unit,sku,model,stamp,shelf,reason,source,rule_version',...rows.filter(r=>state(r)==='Held').map(r=>[r.unit,r.sku||'VARMFRONT',r.model,r.stamp,r.shelf,r.conflicts?.length?'Recall hold - verify conflicting record':'VARMFRONT recall',source,version].join(','))].join('\r\n')
+}
+
+
+const $=id=>document.getElementById(id)
+const fresh=()=>({rows:merge([],seed).items,log:[],paused:false})
+const caps={}
+let db,view='Inventory',filter='All',timer,busy=false,notice
+const key='holdline-v2'
+function toast(msg){
+ clearTimeout(timer)
+ $('toast').textContent=msg
+ $('toast').hidden=false
+ timer=setTimeout(()=>$('toast').hidden=true,4300)
+}
+function dialog(title,html){
+ $('heading').textContent=title
+ $('body').innerHTML=html+'<p id="message" role="status"></p>'
+ if(!$('panel').open)$('panel').showModal()
+}
+function error(e){
+ if($('panel').open)$('message').textContent=e.message
+ else toast(e.message)
+}
+async function request(path,body){
+ const headers={'Content-Type':'application/json'}
+ if(body&&caps.locked&&path==='/api/live')headers.Authorization='Bearer '+prompt('Operator token')
+ const res=await fetch(path,body?{method:'POST',headers,body:JSON.stringify(body)}:{cache:'no-store'})
+ const data=await res.json()
+ if(!res.ok)throw Error(data.error||'Request failed. Reload and try again.')
+ return data
+}
+function offline(cmd){
+ const next=structuredClone(db),row=next.rows.find(r=>r.unit===cmd.unit)
+ let msg='',result={}
+ switch(cmd.action){
+  case 'reset':return {db:fresh()}
+  case 'confirm':
+   if(!row||!scannable(row)||!valid(cmd.stamp))throw Error('Check the record before confirming.')
+   row.stamp=cmd.stamp;row.channel=cmd.channel
+   msg=row.unit+' · '+cmd.channel+' confirmed '+row.stamp+' · '+state(row);break
+  case 'dispatch':result.gate=check(row,next.paused);msg=cmd.unit+' · '+result.gate.reason;break
+  case 'import':{
+   const m=merge(next.rows,cmd.text)
+   next.rows=m.items
+   result.summary=m.added+' added · '+m.repeats+' repeated · '+m.conflicts+' conflicts'
+   if(m.added||m.conflicts)msg=result.summary
+   break
+  }
+  case 'receipt':{
+   const ids=reconcile(next.rows,cmd.text)
+   if(ids.length)msg='Returned '+ids.join(', ')
+   result.summary=ids.length+' returned';break
+  }
+  case 'export':result.csv=manifest(next.rows);msg='Exported '+(result.csv.split('\n').length-1)+' holds';break
+ }
+ if(msg)next.log.unshift(new Date().toLocaleString()+' · '+msg)
+ next.log=next.log.slice(0,200)
+ return {...result,db:next}
+}
+async function perform(action,args={}){
+ if(busy)throw Error('Wait for the current check to finish.')
+ busy=true
+ try{
+  const cmd={action,...args,revision:db.revision}
+  const result=caps.ledger?await request('/api/stock',cmd):offline(cmd)
+  db=result.db
+  if(!caps.ledger){
+   try{localStorage.setItem(key,JSON.stringify(db))}catch{toast('Session only. Browser storage is unavailable.')}
+  }
+  render()
+  return result
+ }finally{busy=false}
+}
+const scannable=r=>state(r)==='Inspect'&&!r.conflicts?.length&&r.sku==='VARMFRONT'&&Object.hasOwn(rules,r.model)
+function go(name){view=name;filter='All';render()}
+function reason(r){
+ if(r.returned)return 'Receipt recorded'
+ if(r.conflicts?.length)return 'Conflicting records'
+ if(state(r)==='Held')return 'Model and stamp match'
+ if(state(r)==='Outside notice')return 'Stamp outside model list'
+ return scannable(r)?'Stamp missing':'Check product identity'
+}
+function render(){
+ const inventory=view==='Inventory',returns=view==='Returns'
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',view===b.dataset.view))
+ $('title').textContent=inventory?'Recall review':view
+ $('notice').style.display=inventory?'flex':'none'
+ $('sync').textContent=db.paused?'Dispatch paused':notice?'Checked '+new Date(notice.at).toLocaleTimeString():'Reviewed reference'
+ const count=s=>db.rows.filter(r=>state(r)===s).length
+ const pending=db.rows.find(scannable)
+ $('inspect').textContent=returns?'Export held units ↓':inventory&&pending?'Inspect '+pending.unit:inventory?'View returns':'View inventory'
+ $('inspect').disabled=returns&&!count('Held')
+ $('import').textContent=returns?'Import receipt':'Import CSV'
+ $('import').hidden=view==='Activity'
+ $('summary').textContent=inventory?db.rows.length+' units · '+count('Held')+' held · '+count('Inspect')+(count('Inspect')===1?' needs review · ':' need review · ')+count('Outside notice')+' outside this notice'+(count('Returned')?' · '+count('Returned')+' returned':''):returns?'Only held units appear here. Acknowledging a return keeps dispatch blocked.':'Latest 200 actions · '+(db.run?'Run '+db.run.slice(0,8):'Browser demo')
+ const content=$('content')
+ if(view==='Activity'){
+  content.replaceChildren()
+  for(const msg of db.log.length?db.log:['Demo loaded · 6 units']){const p=document.createElement('p');p.className='log';p.textContent=msg;content.append(p)}
+  return
+ }
+ const rows=db.rows.filter(r=>returns?state(r)==='Held':filter==='All'||state(r)===filter)
+ const tabs=['All','Held','Inspect','Outside notice','Returned']
+ content.innerHTML=(returns?'':'<div class="row tools"><div class="tabs">'+tabs.map(s=>'<button class="'+(s===filter?'active':'')+'">'+(s==='Inspect'?'Review':s)+'<span>'+(s==='All'?db.rows.length:count(s))+'</span></button>').join('')+'</div></div>')+
+ '<div class="sheet"><table><thead><tr><th>Unit</th><th>Shelf</th><th>Model</th><th>Stamp</th><th>Status</th><th>Reason</th><th>Action</th></tr></thead><tbody>'+
+ rows.map(r=>'<tr><td>'+r.unit+'</td><td>'+r.shelf+'</td><td>'+r.model+'</td><td class="mono">'+(r.stamp||'Missing')+'</td><td><span class="badge '+state(r)+'">'+state(r)+'</span></td><td>'+reason(r)+'</td><td><button class="link">'+(r.conflicts?.length?'Review conflict':returns?'Acknowledge':scannable(r)?'Scan label':'Test dispatch')+' →</button></td></tr>').join('')+
+ '</tbody></table>'+(rows.length?'':'<p class="empty">No units in this view.</p>')+'</div>'
+ content.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{filter=tabs[i];render()})
+ content.querySelectorAll('tbody button').forEach((b,i)=>b.onclick=()=>{
+  const r=rows[i]
+  if(r.conflicts?.length){
+   dialog(r.unit+' · Dispatch blocked','<p>Check the original record against these incoming rows. Existing holds stay in place. Use a corrected batch after resetting the demo.</p><pre id="conflicts"></pre>')
+   $('conflicts').textContent=[r.unit,r.sku,r.model,r.stamp,r.shelf].join(',')+'\n'+r.conflicts.join('\n')
+  }else if(returns){
+   dialog('Confirm supplier receipt','<p>Record a simulated return for '+r.unit+'? It will remain blocked.</p><button class="primary" id="accept">Acknowledge '+r.unit+'</button>')
+   $('accept').onclick=async()=>{try{await perform('receipt',{text:'unit\n'+r.unit});$('panel').close();toast(r.unit+' returned')}catch(e){error(e)}}
+  }else if(scannable(r))inspect(r)
+  else return dispatch(r)
+ })
+}
+async function dispatch(r){
+ try{
+  const {gate}=await perform('dispatch',{unit:r.unit})
+  dialog(r.unit+' · '+(gate.allowed?'No block from this notice':'Dispatch blocked'),'<div class="box">'+r.model+' / '+(r.stamp||'Missing')+' · '+gate.reason+'</div><p>Simulation only. No order was sent.</p>')
+ }catch(e){error(e)}
+}
+$('close').onclick=()=>$('panel').close()
+$('settings').textContent='⚙'
+$('settings').onclick=()=>dialog('Workspace','<p>'+(caps.ledger?'Local SQLite ledger':'Browser demo')+' · Fictional stock only</p><p>Olostep '+(caps.notice?'configured':'offline')+' · '+(caps.localOCR?'Local OCR':caps.vision?'Gemini':'Manual entry')+' · Cyberwave '+(caps.camera?'configured':'offline')+'</p><p>Rule '+version+'</p>')
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.view))
+$('guide').onclick=()=>dialog('A 60-second walkthrough','<ol><li>Compare U01 and U02. Both show 2313. Only E2038 matches.</li><li>Inspect U05 and show its sample label. Confirm 2319. The held count rises from two to three.</li><li>Test dispatch on U05. Check the block.</li><li>Open Returns, export the CSV, then acknowledge U01. Activity records each change.</li></ol><p>Reset the demo first if the batch has changed.</p>')
+$('inspect').onclick=async()=>{
+ if(view==='Activity')return go('Inventory')
+ if(view==='Inventory'){
+  const r=db.rows.find(scannable)
+  return r?inspect(r):go('Returns')
+ }
+ try{
+  const {csv}=await perform('export')
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Holdline-Returns.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }catch(e){error(e)}
+}
+$('evidence').onclick=()=>{
+ dialog('IKEA India · VARMFRONT','<a href="'+source+'" target="_blank" rel="noopener">Manufacturer notice ↗</a>'+Object.entries(rules).map(([m,c])=>'<div class="box">'+m+' · '+c.join(', ')+'</div>').join('')+'<p id="quote"></p><small id="provenance"></small><button id="refresh">Refresh via Olostep</button>')
+ const button=$('refresh')
+ function show(){
+  $('quote').textContent=notice?.quote||'Stop using affected units and contact IKEA for replacement or refund.'
+  $('provenance').textContent=notice?[(db.paused?'Review required · dispatch paused':'Matches reviewed rule'),notice.cached?'Cached':'Olostep',new Date(notice.at).toLocaleString(),'SHA-256 '+notice.hash].join(' · '):'Reviewed reference · '+version+' · Live refresh requires a configured server.'
+ }
+ show();button.disabled=!caps.notice
+ button.onclick=async()=>{
+  button.disabled=true;button.textContent='Checking IKEA India…'
+  try{
+   const {db:latest,...data}=await request('/api/live',{mode:'notice'})
+   notice=data
+   if(latest)db=latest
+   else db.paused=data.changed
+   if(button.isConnected)show()
+  }catch(e){
+   db.paused=true
+   if(caps.ledger)db=await request('/api/stock').catch(()=>db)
+   if(button.isConnected)show()
+   error(e)
+  }finally{button.disabled=false;button.textContent='Refresh via Olostep';render()}
+ }
+}
+$('import').onclick=()=>{
+ const receipt=view==='Returns'
+ dialog(receipt?'Import supplier receipt':'Import inventory',(receipt?'<p>Use a CSV with a single column named unit. Only held IDs can be returned.</p><a download="receipt.csv" href="data:text/csv,unit%0AU01">Sample receipt ↓</a>':'<a href="data:text/csv;base64,dW5pdCxtb2RlbCxzdGFtcCxzaGVsZgpVMDEsRTIwMzgsMjMxMyxBLTEyClUwMixFMjAzNywyMzEzLEEtMTMKVTAzLEUyMDM3LDIzMjIsQi0wMgpVMDQsRTIwMzgsMjMyMixCLTAzClUwNSxFMjAzOCwsQy0wMQpVMDYsRTIwMzcsMjMxNixDLTAyCg==" download="stock.csv">Sample stock CSV ↓</a><p>Repeated rows are skipped. Conflicting units stay blocked.</p>')+'<input id="csv" type="file" accept=".csv" aria-label="Choose CSV">')
+ $('csv').onchange=async e=>{
+  try{
+   const file=e.target.files[0];if(!file)return
+   if(file.size>500000)throw Error('CSV exceeds 500 KB')
+   const text=await file.text()
+   if(!e.target.isConnected)return
+   const result=await perform(receipt?'receipt':'import',{text})
+   if(e.target.isConnected)$('message').textContent=result.summary
+  }catch(err){error(err)}
+ }
+}
+function inspect(r){
+ dialog(r.unit+' · Shelf '+r.shelf,'<p>'+r.model+' · Affected stamps '+rules[r.model].join(', ')+'</p><div class="buttons"><button id="sample">Show demo label</button><button id="camera">Cyberwave capture</button><button id="gate">Test dispatch</button></div><label>Upload a synthetic label crop<input type="file" id="photo" accept="image/jpeg,image/png" capture="environment"></label><small id="method"></small><img hidden id="preview" alt="Synthetic unit label"><label>Confirm date stamp<input id="stamp" maxlength="4" inputmode="numeric" placeholder="YYWW"></label><button class="primary" id="apply" disabled>Confirm stamp</button>')
+ const input=$('stamp'),apply=$('apply'),preview=$('preview'),camera=$('camera')
+ let channel='Manual',seq=0
+ $('gate').onclick=()=>dispatch(r)
+ $('method').textContent=caps.localOCR?'Local OCR · Check both numbers before confirming.':caps.vision?'Gemini reads uploads and captures. Use synthetic labels only.':'Manual review · Enter the four digits from the label.'
+ camera.hidden=!caps.camera
+ input.oninput=()=>{apply.disabled=!valid(input.value);apply.textContent=apply.disabled?'Confirm stamp':'Confirm '+input.value;channel='Manual'}
+ function clear(){
+  input.value='';input.oninput();preview.hidden=true;$('message').textContent='';return ++seq
+ }
+ async function read(url,job,origin){
+  if(!input.isConnected||job!==seq)return
+  preview.src=url;preview.hidden=false
+  $('message').textContent=origin+' · '+new Date().toLocaleTimeString()
+  if(!caps.vision){input.focus();return}
+  try{
+   const data=await request('/api/live',{mode:'vision',image:{mimeType:url.split(';')[0].slice(5),data:url.split(',')[1]}})
+   if(!input.isConnected||job!==seq||input.value)return
+   if(data.model!==r.model){input.disabled=true;throw Error('Model mismatch. Choose another label.')}
+   input.value=data.stamp;input.oninput();channel=origin==='Cyberwave'?origin:data.channel
+   $('message').textContent=origin+' · '+data.channel+' · '+data.model+' / '+data.stamp+' · '+new Date(data.at).toLocaleTimeString()
+  }catch(e){if(input.isConnected&&job===seq)error(e)}
+ }
+ camera.onclick=async()=>{
+  input.disabled=false
+  const job=clear()
+  camera.disabled=true
+  try{
+   const frame=await request('/api/capture',{unit:r.unit,revision:db.revision})
+   if(frame.error)throw Error(frame.error)
+   if(frame.unit!==r.unit||frame.revision!==db.revision)throw Error('Stale capture. Try again.')
+   await read('data:image/jpeg;base64,'+frame.data,job,'Cyberwave')
+  }catch(e){if(input.isConnected&&job===seq)error(e)}finally{camera.disabled=false}
+ }
+ $('sample').onclick=()=>{
+  input.disabled=false
+  const job=clear()
+  const c=document.createElement('canvas');c.width=780;c.height=200
+  const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,780,200);ctx.fillStyle='black';ctx.font='bold 84px monospace';ctx.fillText(r.model+'  2319',100,130)
+  read(c.toDataURL(),job,'Demo label')
+ }
+ $('photo').onchange=e=>{
+  const f=e.target.files[0];if(!f)return
+  input.disabled=false
+  const job=clear()
+  if(!['image/jpeg','image/png'].includes(f.type)||f.size>2200000)return $('message').textContent='Choose a PNG or JPEG crop under 2.2 MB.'
+  const reader=new FileReader();reader.onload=()=>read(reader.result,job,'Upload');reader.readAsDataURL(f)
+ }
+ apply.onclick=async()=>{
+  if(!valid(input.value)||input.disabled)return
+  try{
+   await perform('confirm',{unit:r.unit,stamp:input.value,channel})
+   $('panel').close();go('Inventory')
+   toast(r.unit+' · '+state(db.rows.find(x=>x.unit===r.unit)))
+   $('inspect').focus()
+  }catch(e){error(e)}
+ }
+}
+$('reset').onclick=()=>{
+ dialog('Reset demo?','<p>Start again with the original six fictional units. This replaces the current inventory.</p><button id="restart" class="primary">Start fresh</button>')
+ $('restart').onclick=async()=>{try{await perform('reset');notice=null;$('panel').close();go('Inventory')}catch(e){error(e)}}
+}
+try{
+ if(!caps)throw Error('Server unavailable. Reload or open the standalone demo.')
+ if(caps.ledger){db=await request('/api/stock');notice=db.notice}
+ else{
+  try{db=JSON.parse(localStorage.getItem(key))}catch{}
+  db??=fresh()
+ }
+ render()
+}catch(e){$('content').textContent=e.message;document.querySelectorAll('button').forEach(b=>b.disabled=true)}
+
+})()</script></body></html>

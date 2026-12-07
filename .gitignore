@@ -2,7 +2,11 @@
 !.env.example
 node_modules/
 .vercel/
+*.jpg
+*.png
 *.sqlite*
-.evidence/
 __pycache__/
 .venv/
+.evidence/
+
+Holdline-*.zip
