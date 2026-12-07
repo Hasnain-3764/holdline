@@ -7,6 +7,17 @@ node_modules/
 *.sqlite*
 __pycache__/
 .venv/
+.internal/
+DEMO_SCRIPT.md
+VIDEO_SCRIPT.md
+SUBMISSION.md
+RUN.md
+Holdline-Hackathon-Pitch.pdf
+Holdline-Hackathon-Pitch.pptx
+Holdline-Video-Presentation.pdf
+Holdline-Video-Presentation.pptx
+scripts/build-pitch.mjs
+scripts/build-video-deck.mjs
 .evidence/
 
 Holdline-*.zip

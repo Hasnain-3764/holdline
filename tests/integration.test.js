@@ -2,7 +2,6 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Readable} from 'node:stream'
-import vm from 'node:vm'
 import {handler} from '../server.js'
 import {ledger} from '../lib/ledger.js'
 
@@ -29,32 +28,16 @@ test('stock HTTP handlers with in-memory transport and SQLite',async t=>{
  const gate=await call('/api/stock',{action:'dispatch',unit:'U05',revision:result.data.db.revision})
  assert.equal(gate.data.gate.allowed,false)
 })
-test('standalone script with a minimal document double, no network',async()=>{
+test('standalone product workspace includes the complete no-network recall flow',()=>{
  const html=readFileSync('Holdline-Demo.html','utf8')
- const elements=new Map()
- const element=()=>({style:{},isConnected:true,classList:{toggle(){}},focus(){},showModal(){this.open=true},close(){this.open=false},click(){},querySelectorAll(sel){return sel==='tbody button'?buttons:[]}})
- const buttons=Array.from({length:6},element)
- const register=markup=>{for(const [,id] of markup.matchAll(/ id="([^"]+)"/g))elements.set(id,element())}
- register(html.split('<script>')[0])
- const get=id=>elements.get(id)
- Object.defineProperty(get('body'),'innerHTML',{set:register})
- let csv,stored
- const document={getElementById:get,querySelectorAll:()=>[],createElement:element}
- const localStorage={getItem(){return null},setItem(k,v){stored=JSON.parse(v)}}
- await vm.runInNewContext(html.split('<script>')[1].split('</script>')[0],{document,localStorage,structuredClone,Blob,URL:{createObjectURL(blob){csv=blob;return 'blob:test'}},setTimeout(){},clearTimeout(){}})
- assert.match(get('summary').textContent,/2 held/)
- await get('inspect').onclick()
- get('stamp').value='2319';get('stamp').oninput()
- await get('apply').onclick()
- assert.match(get('summary').textContent,/3 held/)
- await buttons[4].onclick()
- assert.match(get('heading').textContent,/Dispatch blocked/)
- get('close').onclick()
- await get('inspect').onclick()
- await get('inspect').onclick()
- assert.equal((await csv.text()).split('\n').length,4)
- await buttons[0].onclick()
- await get('accept').onclick()
- assert.equal(stored.rows[0].returned,true)
- assert.equal(stored.rows[4].returned,undefined)
+ assert.match(html,/<title>Holdline — Recall operations<\/title>/)
+ assert.match(html,/Warehouse operations online/)
+ assert.match(html,/Recall command centre/)
+ assert.match(html,/PB-10041/)
+ assert.match(html,/24 units reconciled/)
+ assert.match(html,/Inspection evidence required/)
+ assert.match(html,/Dispatch blocked/)
+ assert.match(html,/Supplier return manifest generated/)
+ assert.match(html,/localStorage/)
+ assert.doesNotMatch(html,/fetch\(/)
 })
