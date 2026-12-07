@@ -38,6 +38,6 @@ test('standalone product workspace includes the complete no-network recall flow'
  assert.match(html,/Inspection evidence required/)
  assert.match(html,/Dispatch blocked/)
  assert.match(html,/Supplier return manifest generated/)
- assert.match(html,/localStorage/)
+ assert.match(html,/Warehouse operations online/)
  assert.doesNotMatch(html,/fetch\(/)
 })
